@@ -17,7 +17,7 @@ CREATE TABLE hostels (
     hostel_id INT AUTO_INCREMENT PRIMARY KEY,
     manager_id INT NOT NULL,
     name VARCHAR(120) NOT NULL,
-    location VARCHAR(100) NOT NULL, -- Ayeduase, Kotei, Bomso, Gaza
+    location VARCHAR(100) NOT NULL,
     description TEXT,
     amenities TEXT,
     is_verified TINYINT(1) DEFAULT 0,
@@ -30,7 +30,7 @@ CREATE TABLE rooms (
     room_id INT AUTO_INCREMENT PRIMARY KEY,
     hostel_id INT NOT NULL,
     room_number VARCHAR(20) NOT NULL,
-    room_type VARCHAR(30) NOT NULL, -- 1-in-a-room, 2-in-a-room, 4-in-a-room
+    room_type VARCHAR(30) NOT NULL,
     price_per_bed DECIMAL(10, 2) NOT NULL,
     total_beds INT NOT NULL,
     available_beds INT NOT NULL,
@@ -60,17 +60,23 @@ CREATE TABLE payments (
     FOREIGN KEY (booking_id) REFERENCES bookings(booking_id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- SAMPLE SEED DATA
+-- SAMPLE SEED DATA (USTED KUMASI - TANOSO / APATRAPA)
 INSERT INTO users (full_name, email, phone, password_hash, role) VALUES
-('Kwame Mensah', 'kwame.student@campus.edu.gh', '0244000001', '$2y$10$examplehashstudent1234567890', 'student'),
-('Abena Osei', 'abena.manager@hostels.com', '0200000002', '$2y$10$examplehashmanager1234567890', 'manager'),
-('System Admin', 'admin@campus.edu.gh', '0550000003', '$2y$10$examplehashadmin123456789012', 'admin');
+('Kwame Mensah', 'kwame.student@usted.edu.gh', '0244000001', '$2y$10$examplehashstudent1234567890', 'student'),
+('Abena Osei', 'abena.manager@tanosohostels.com', '0200000002', '$2y$10$examplehashmanager1234567890', 'manager'),
+('System Admin', 'admin@usted.edu.gh', '0550000003', '$2y$10$examplehashadmin123456789012', 'admin');
 
 INSERT INTO hostels (manager_id, name, location, description, amenities, is_verified) VALUES
-(2, 'Victory Towers Hostel', 'Ayeduase', '5-minute walk to campus gate with 24/7 security.', 'Wi-Fi, Standby Generator, Study Room, Borehole', 1),
-(2, 'Royal Palm Annex', 'Kotei', 'Quiet environment ideal for final-year students.', 'Borehole, Gated Compound, Kitchenette', 1);
+(2, 'Stress Free Hostel', 'Tanoso', 'Popular private student residence right within the USTED Tanoso campus perimeter with self-contained rooms.', 'Private Washroom, In-Room Kitchen, Borehole, Gated Compound', 1),
+(2, 'Maame Serwaa Hostel', 'Tanoso', 'Co-ed private residence just a 5-minute walk from the USTED Kumasi main campus gate.', '24/7 Security, Study Area, Water Storage, Wi-Fi', 1),
+(2, 'Blessing Hostel', 'Tanoso-Apatrapa', 'Quiet, verified student accommodation located along Harry Osei Lane near campus.', 'Gated House, Shared Kitchen, Reliable Water, Prepaid Meter', 1);
 
 INSERT INTO rooms (hostel_id, room_number, room_type, price_per_bed, total_beds, available_beds) VALUES
-(1, 'A101', '2-in-a-room', 4500.00, 2, 2),
-(1, 'A102', '4-in-a-room', 2800.00, 4, 3),
-(2, 'B04', '1-in-a-room', 7500.00, 1, 1);
+(1, 'SF-101', '2-in-a-room', 4500.00, 2, 2),
+(1, 'SF-102', '1-in-a-room', 7000.00, 1, 1),
+(2, 'MS-204', '2-in-a-room', 4200.00, 2, 1),
+(2, 'MS-205', '4-in-a-room', 2700.00, 4, 3),
+(3, 'BH-03', '2-in-a-room', 3800.00, 2, 2);
+
+
+
